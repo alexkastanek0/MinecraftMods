@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -23,9 +24,11 @@ public final class PlanterTestCommands {
             (dispatcher, registryAccess, environment) -> {
                 dispatcher.register(
                     Commands.literal("simpleautofarm")
-                        .requires(source ->
-                            source.permissions().hasPermission(
-                                Permissions.COMMANDS_MODERATOR
+                        .requires(
+                            Commands.hasPermission(
+                                new PermissionCheck.Require(
+                                    Permissions.COMMANDS_MODERATOR
+                                )
                             )
                         )
                         .then(
