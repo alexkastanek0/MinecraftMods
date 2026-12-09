@@ -3,7 +3,6 @@ package com.example.simpleautofarm.menu;
 import java.util.function.Predicate;
 
 import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -50,7 +49,8 @@ public abstract class MachineMenu extends AbstractContainerMenu {
 
                 addSlot(new Slot(container, slotIndex,
                     MACHINE_X + column * SLOT_SIZE,
-                    MACHINE_Y + row * SLOT_SIZE) {
+                    MACHINE_Y + row * SLOT_SIZE,
+                    Slot.Section.CONTAINER) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return MachineMenu.this.itemValidator.test(stack)

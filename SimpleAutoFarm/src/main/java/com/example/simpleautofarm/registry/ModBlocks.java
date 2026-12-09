@@ -16,7 +16,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class ModBlocks {
@@ -26,7 +26,7 @@ public final class ModBlocks {
         PlanterBlock::new,
         BlockBehaviour.Properties.of()
             .strength(3.5F, 3.5F)
-            .sound(SoundType.STONE)
+            .sound(BlockSoundSets.STONE)
     );
 
     public static final Block HARVESTER = register(
@@ -34,7 +34,7 @@ public final class ModBlocks {
         HarvesterBlock::new,
         BlockBehaviour.Properties.of()
             .strength(1.5F, 1.5F)
-            .sound(SoundType.STONE)
+            .sound(BlockSoundSets.STONE)
     );
 
     private ModBlocks() {

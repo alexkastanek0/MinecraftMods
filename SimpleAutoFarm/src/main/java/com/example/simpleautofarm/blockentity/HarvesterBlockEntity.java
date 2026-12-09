@@ -90,7 +90,9 @@ public class HarvesterBlockEntity extends MachineInventoryBlockEntity {
                 cropState,
                 serverLevel,
                 cropPos,
-                null
+                serverLevel.getBlockEntity(cropPos),
+                null,
+                ItemStack.EMPTY
             );
 
             // Do not remove the crop if the drops are empty or

@@ -14,8 +14,11 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
 
@@ -29,16 +32,22 @@ public class PlanterHarvesterSimpleAutoFarmClient implements ClientModInitialize
         // This entrypoint is suitable for setting up client-specific logic, such as rendering.
 
 		MenuScreens.register(
+            (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>)
+        BuiltInClientRegistries.MENU_SCREEN,
             ModMenuTypes.PLANTER,
             PlanterScreen::new
         );
 
         MenuScreens.register(
+            (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>)
+        BuiltInClientRegistries.MENU_SCREEN,
             ModMenuTypes.HARVESTER,
             HarvesterScreen::new
         );
 
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
+            (WritableRegistry<BlockEntityRendererProvider<?, ?>>)
+        BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
             ModBlockEntities.HARVESTER,
             HarvesterBlockEntityRenderer::new
         );
