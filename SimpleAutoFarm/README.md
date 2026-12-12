@@ -11,6 +11,7 @@ This mod introduces the following 2 new blocks:
 ## Supported Minecraft Version
 
 Minecraft Java Edition 26.4
+
 Mod Loader: Fabric 0.20.1
 
 ## Installation
@@ -26,14 +27,17 @@ For direct download links for both JAR files, feel free to use my public Google 
 
 ## Tutorial
 
-Place a planter or harvester facing the farmland and crop you want it to interact with.
-
-Supply the planter with the appropriate seeds using its inventory or a hopper.
-
-Connect each machine to a redstone circuit. Every new off-to-on redstone transition triggers one operation.
-
-The harvester collects mature crops into its inventory, where hoppers can extract the resulting yields.
+- Place a planter or harvester facing the farmland and crop you want it to interact with.
+- Supply the planter with the appropriate seeds using its inventory or a hopper.
+- Connect each machine to a redstone circuit. Every new off-to-on redstone transition triggers one operation.
+- The harvester collects mature crops into its inventory, where hoppers can extract the resulting yields.
 
 ## License
 
 This project is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+
+## Credits
+
+Created by Alex Kastanek (Coma Toast, hondro147, alexkastanek0)
+
+Source code available on [GitHub](https://github.com/alexkastanek0/MinecraftMods/tree/master/SimpleAutoFarm)
